@@ -1,0 +1,62 @@
+<div style="height:100vh; background:linear-gradient(135deg,#ff758c,#ff7eb3); display:flex; align-items:center; justify-content:center; overflow:hidden; font-family:Arial; color:white;">
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_3b1b2c5c91.mp3">
+</audio>
+
+<div id="card" style="background:rgba(255,255,255,0.2); padding:28px 22px; border-radius:20px; width:90%; max-width:360px; text-align:center; z-index:2;">
+  <h1>maryomty ❤️</h1>
+  <p>Every moment with you feels special.</p>
+  <h3>Will you be my Valentine? 💖</h3>
+
+  <button id="yes" onclick="yesClick()" style="padding:14px 26px; border:none; border-radius:30px; font-size:18px; background:white; color:#ff4f7a;">Yes 💕</button>
+  <button onclick="growYes()" style="padding:14px 26px; border:none; border-radius:30px; font-size:18px; background:rgba(255,255,255,0.4); color:white; margin-left:8px;">No 🙈</button>
+
+  <div id="msg" style="display:none; margin-top:15px; font-size:18px;">
+    Yaaay maryomty 🥰❤️
+  </div>
+</div>
+</div>
+
+<script>
+let size = 1;
+
+function growYes() {
+  size += 0.2;
+  document.getElementById("yes").style.transform = "scale("+size+")";
+}
+
+function yesClick() {
+  document.getElementById("msg").style.display = "block";
+  for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.style.position="absolute";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="0";
+    h.style.fontSize="18px";
+    h.style.animation="float 3s linear";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.style.position="absolute";
+  h.style.left=Math.random()*100+"vw";
+  h.style.bottom="-20px";
+  h.style.fontSize="16px";
+  h.style.animation="float 5s linear";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},400);
+</script>
+
+<style>
+@keyframes float {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(-100vh); opacity:0; }
+}
+</style>
